@@ -29,7 +29,6 @@ button { color: inherit; }
 ::selection { color: var(--primary); background: #dcefcf; }
 
 .app-shell { min-height: 100vh; overflow: clip; }
-.app-shell.has-floating-progress { padding-bottom: 116px; }
 .site-header {
   position: sticky;
   z-index: 20;
@@ -93,23 +92,17 @@ h1, h2, p { margin-top: 0; }
 .hero-description { max-width: 650px; margin: 0; color: #4c4d43; font-size: 14px; line-height: 1.72; }
 .hero-link { display: none; }
 .progress-card {
-  position: fixed;
-  z-index: 40;
+  position: sticky;
+  z-index: 30;
   bottom: 16px;
-  left: 50%;
-  width: min(100% - 36px, 640px);
-  padding: 12px 14px 13px;
-  border: 1px solid rgba(29, 29, 23, 0.07);
+  width: min(100%, 720px);
+  margin: 62px auto 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(29, 29, 23, 0.065);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.95);
-  box-shadow: 0 12px 34px rgba(26, 40, 22, 0.14);
+  box-shadow: 0 10px 30px rgba(26, 40, 22, 0.12);
   backdrop-filter: blur(14px);
-  transform: translateX(-50%);
-  animation: progress-in 260ms ease both;
-}
-@keyframes progress-in {
-  from { opacity: 0; transform: translate(-50%, 12px); }
-  to { opacity: 1; transform: translate(-50%, 0); }
 }
 .progress-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .progress-label { font-size: 10px; }
@@ -210,7 +203,6 @@ h1, h2, p { margin-top: 0; }
 }
 @media (max-width: 680px) {
   .nav-inner, .page-shell, .footer-inner { width: min(100% - 36px, 520px); }
-  .app-shell.has-floating-progress { padding-bottom: 104px; }
   .nav-inner { height: 59px; }
   .brand-name { font-size: 17px; }
   .study-badge { padding: 6px 10px; font-size: 9px; }
@@ -219,7 +211,7 @@ h1, h2, p { margin-top: 0; }
   .hero-copy h1 { max-width: 500px; margin-bottom: 12px; font-size: clamp(42px, 11vw, 55px); }
   .hero-description { max-width: 520px; font-size: 13px; line-height: 1.65; }
   .hero-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 13px; color: var(--primary); font-size: 11px; font-weight: 600; }
-  .progress-card { bottom: 10px; padding: 10px 11px 11px; }
+  .progress-card { bottom: 10px; width: 100%; margin: 42px auto 0; padding: 14px; }
   .progress-track { margin: 8px 0; }
   .study-intro { display: none; }
   .sections-stack { gap: 42px; padding-top: 33px; }
