@@ -7,7 +7,6 @@ import { SelectionSummary } from './components/comparison/SelectionSummary'
 import { StudyProgress } from './components/comparison/StudyProgress'
 import { comparisons } from './data/comparisons'
 import { useComparison } from './hooks/useComparison'
-import { createPreferenceMessage, createWhatsAppUrl } from './utils/whatsapp'
 import type { CategoryKey, OptionKey } from './types/comparison'
 
 function App() {
@@ -21,16 +20,6 @@ function App() {
     })
     return titles
   }, [selections])
-
-  const handleSubmit = () => {
-    if (!isComplete) return
-    const message = createPreferenceMessage(selections, {
-      navbar: selectedTitles.navbar ?? '',
-      hero: selectedTitles.hero ?? '',
-      gallery: selectedTitles.gallery ?? '',
-    })
-    window.open(createWhatsAppUrl(message), '_blank', 'noopener,noreferrer')
-  }
 
   const handleSelect = (category: CategoryKey, option: OptionKey) => {
     selectOption(category, option)
@@ -68,7 +57,6 @@ function App() {
           selections={selections}
           selectedTitles={selectedTitles}
           complete={isComplete}
-          onSubmit={handleSubmit}
         />
       </main>
       <Footer />

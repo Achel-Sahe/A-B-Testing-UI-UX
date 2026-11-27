@@ -1,6 +1,7 @@
 import { MessageCircle } from 'lucide-react'
 import type { CategoryKey, Selection } from '../../types/comparison'
-import { Button } from '../ui/Button'
+
+const WHATSAPP_NUMBER = '6281240941578'
 
 const categories: { key: CategoryKey; label: string }[] = [
   { key: 'navbar', label: 'Navigasi' },
@@ -12,10 +13,25 @@ interface SelectionSummaryProps {
   selections: Selection
   selectedTitles: Partial<Record<CategoryKey, string>>
   complete: boolean
-  onSubmit: () => void
 }
 
-export function SelectionSummary({ selections, selectedTitles, complete, onSubmit }: SelectionSummaryProps) {
+export function SelectionSummary({ selections, selectedTitles, complete }: SelectionSummaryProps) {
+  const handleSubmit = () => {
+    if (!complete) return
+
+    const lines = categories.map(
+      ({ key, label }) => `${label}: Versi ${selections[key]} — ${selectedTitles[key] ?? ''}`,
+    )
+    const message = [
+      'Hai! Ini pilihanku buat uji A/B Jelajahi Jabar.',
+      '',
+      ...lines,
+    ].join('\n')
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+
+    window.open(url, '_blank', 'noopener,noreferrer')
+  }
+
   return (
     <aside className="summary-wrap" aria-label="Pilihan kamu sekarang">
       <div className="summary-content" aria-live="polite">
@@ -28,10 +44,15 @@ export function SelectionSummary({ selections, selectedTitles, complete, onSubmi
           ))}
         </div>
       </div>
-      <Button className="submit-button" disabled={!complete} onClick={onSubmit}>
+      <button
+        type="button"
+        className="button button-primary submit-button"
+        disabled={!complete}
+        onClick={handleSubmit}
+      >
         <MessageCircle size={15} strokeWidth={1.8} />
         <span>Kirim Pilihan via WhatsApp</span>
-      </Button>
+      </button>
     </aside>
   )
 }
