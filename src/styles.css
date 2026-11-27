@@ -95,8 +95,8 @@ h1, h2, p { margin-top: 0; }
   position: sticky;
   z-index: 30;
   bottom: 16px;
-  width: min(100%, 720px);
-  margin: 62px auto 0;
+  width: 100%;
+  margin: 62px 0 0;
   padding: 18px 20px;
   border: 1px solid rgba(29, 29, 23, 0.065);
   border-radius: 14px;
@@ -211,7 +211,7 @@ h1, h2, p { margin-top: 0; }
   .hero-copy h1 { max-width: 500px; margin-bottom: 12px; font-size: clamp(42px, 11vw, 55px); }
   .hero-description { max-width: 520px; font-size: 13px; line-height: 1.65; }
   .hero-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 13px; color: var(--primary); font-size: 11px; font-weight: 600; }
-  .progress-card { bottom: 10px; width: 100%; margin: 42px auto 0; padding: 14px; }
+  .progress-card { bottom: 10px; margin: 42px 0 0; padding: 14px; }
   .progress-track { margin: 8px 0; }
   .study-intro { display: none; }
   .sections-stack { gap: 42px; padding-top: 33px; }
