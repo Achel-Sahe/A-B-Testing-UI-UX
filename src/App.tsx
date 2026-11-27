@@ -37,41 +37,46 @@ function App() {
   }
 
   return (
-    <div id="top" className="app-shell">
-      <Navbar />
-      <main id="design-lab" className="page-shell">
-        <section className="hero-intro" aria-labelledby="page-title">
-          <div className="hero-copy">
-            <p className="kicker"><span className="kicker-dot" /> Eksperimen desain · Studi UI/UX</p>
-            <h1 id="page-title">Bantu pilih pengalaman yang paling enak.</h1>
-            <p className="hero-description">
-              Bandingkan dua versi desain berdampingan di tiga bagian utama Jelajahi Jabar—navigasi, tampilan utama, dan galeri destinasi—biar tampilan finalnya makin oke.
-            </p>
-            <a className="hero-link" href="#navbar">Lihat studinya <ArrowRight size={14} /></a>
+    <>
+      <div id="top" className={`app-shell ${isComplete ? '' : 'has-floating-progress'}`}>
+        <Navbar />
+        <main id="design-lab" className="page-shell">
+          <section className="hero-intro" aria-labelledby="page-title">
+            <div className="hero-copy">
+              <p className="kicker"><span className="kicker-dot" /> Eksperimen desain · Studi UI/UX</p>
+              <h1 id="page-title">Bantu pilih pengalaman yang paling enak.</h1>
+              <p className="hero-description">
+                Bandingkan dua versi desain berdampingan di tiga bagian utama Jelajahi Jabar—navigasi, tampilan utama, dan galeri destinasi—biar tampilan finalnya makin oke.
+              </p>
+              <a className="hero-link" href="#navbar">Lihat studinya <ArrowRight size={14} /></a>
+            </div>
+          </section>
+
+          <div className="sections-stack">
+            {comparisons.map((section) => (
+              <ComparisonSection
+                key={section.id}
+                section={section}
+                selections={selections}
+                onSelect={handleSelect}
+              />
+            ))}
           </div>
-          <StudyProgress selections={selections} selectedCount={selectedCount} />
-        </section>
 
-        <div className="sections-stack">
-          {comparisons.map((section) => (
-            <ComparisonSection
-              key={section.id}
-              section={section}
+          {isComplete && (
+            <SelectionSummary
               selections={selections}
-              onSelect={handleSelect}
+              selectedTitles={selectedTitles}
+              complete={isComplete}
+              onSubmit={handleSubmit}
             />
-          ))}
-        </div>
+          )}
+        </main>
+        <Footer />
+      </div>
 
-        <SelectionSummary
-          selections={selections}
-          selectedTitles={selectedTitles}
-          complete={isComplete}
-          onSubmit={handleSubmit}
-        />
-      </main>
-      <Footer />
-    </div>
+      {!isComplete && <StudyProgress selections={selections} selectedCount={selectedCount} />}
+    </>
   )
 }
 
