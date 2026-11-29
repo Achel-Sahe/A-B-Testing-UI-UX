@@ -6,5 +6,5 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 export function Button({ children, variant = 'primary', className = '', ...props }: ButtonProps) {
-  return <button className={`button-${variant} ${className} button`} {...props}>{children}</button>
+  return <button className={`${className} button-${variant} button`} {...props}>{children}</button>
 }
