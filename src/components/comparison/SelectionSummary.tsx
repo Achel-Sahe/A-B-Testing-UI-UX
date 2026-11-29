@@ -46,7 +46,7 @@ export function SelectionSummary({ selections, selectedTitles, complete }: Selec
       </div>
       <button
         type="button"
-        className="button button-primary submit-button"
+        className="submit-button button button-primary"
         disabled={!complete}
         onClick={handleSubmit}
       >
