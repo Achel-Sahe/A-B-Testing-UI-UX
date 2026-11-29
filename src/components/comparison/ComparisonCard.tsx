@@ -18,7 +18,7 @@ export function ComparisonCard({ option, categoryTitle, selected, onSelect }: Co
         </div>
         <button
           type="button"
-          className={`select-button ${selected ? 'selected' : ''}`}
+          className={`${selected ? 'selected' : ''} select-button`}
           aria-pressed={selected}
           aria-label={`${selected ? 'Sudah dipilih' : 'Pilih'} Versi ${option.id} — ${option.title} untuk ${categoryTitle}`}
           onClick={onSelect}
