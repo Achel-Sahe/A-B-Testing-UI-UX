@@ -10,7 +10,7 @@ interface ComparisonCardProps {
 
 export function ComparisonCard({ option, categoryTitle, selected, onSelect }: ComparisonCardProps) {
   return (
-    <article className={`comparison-card ${selected ? 'is-selected' : ''}`}>
+    <article className={`${selected ? 'is-selected' : ''} comparison-card`}>
       <div className="card-topline">
         <div className="option-heading">
           <span className="version-tag">Versi {option.id}</span>
