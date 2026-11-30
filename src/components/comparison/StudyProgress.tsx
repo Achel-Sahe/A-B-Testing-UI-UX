@@ -24,7 +24,7 @@ export function StudyProgress({ selections, selectedCount }: StudyProgressProps)
       </div>
       <div className="progress-steps">
         {steps.map(({ key, label }) => (
-          <div className={`${selections[key] ? 'is-done' : ''} progress-step`} key={key}>
+          <div className={`progress-step ${selections[key] ? 'is-done' : ''}`} key={key}>
             <span>{label}</span>
             {selections[key] ? <Check size={13} aria-label="Sudah dipilih" /> : <Circle size={12} aria-label="Belum dipilih" />}
           </div>
