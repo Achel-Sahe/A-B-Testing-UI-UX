@@ -25,6 +25,7 @@ function App() {
     selectOption(category, option)
   }
 
+
   return (
     <div id="top" className="app-shell">
       <Navbar />
@@ -34,9 +35,9 @@ function App() {
             <p className="kicker"><span className="kicker-dot" /> Eksperimen desain · Studi UI/UX</p>
             <h1 id="page-title">Bantu pilih pengalaman yang paling enak.</h1>
             <p className="hero-description">
-              Bandingkan dua versi desain berdampingan di tiga bagian utama Jelajahi Jabar—navigasi, tampilan utama, dan galeri destinasi—biar tampilan finalnya makin oke.
+              Bandingkan dua versi desain berdampingan pada ketiga bagian utama Jelajahi Jabar—navigasi, tampilan utama, dan galeri destinasi—biar tampilan finalnya makin oke.
             </p>
-            <a className="hero-link" href="#navbar">Lihat studinya <ArrowRight size={14} /></a>
+            <a className="hero-link" href="#navbar">Lihat studinya<ArrowRight size={14} /></a>
           </div>
         </section>
 
@@ -50,7 +51,7 @@ function App() {
             />
           ))}
         </div>
-
+          
         <StudyProgress selections={selections} selectedCount={selectedCount} />
 
         <SelectionSummary
@@ -63,5 +64,6 @@ function App() {
     </div>
   )
 }
+
 
 export default App
